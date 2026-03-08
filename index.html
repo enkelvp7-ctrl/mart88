@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy International Women's Day</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ══════════ INTRO SCREEN ══════════ -->
+  <div id="intro">
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="orb" style="width:320px;height:320px;background:rgba(196,85,106,0.16);top:8%;left:-8%;animation-duration:9s;animation-delay:0s;"></div>
+    <div class="orb" style="width:260px;height:260px;background:rgba(200,155,95,0.11);bottom:4%;right:-6%;animation-duration:11s;animation-delay:1.2s;"></div>
+    <div class="orb" style="width:180px;height:180px;background:rgba(122,140,110,0.1);top:35%;right:8%;animation-duration:7s;animation-delay:2s;"></div>
+
+    <div class="bloom">
+      <svg class="petal-svg" viewBox="0 0 260 260">
+        <defs>
+          <radialGradient id="pg1" cx="50%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#F8D0D8"/>
+            <stop offset="100%" stop-color="#C4556A" stop-opacity="0.55"/>
+          </radialGradient>
+        </defs>
+        <g transform="translate(130,130)">
+          <ellipse rx="18" ry="56" fill="url(#pg1)" opacity="0.88" transform="rotate(0)   translate(0,-62)"/>
+          <ellipse rx="18" ry="56" fill="url(#pg1)" opacity="0.88" transform="rotate(45)  translate(0,-62)"/>
+          <ellipse rx="18" ry="56" fill="url(#pg1)" opacity="0.88" transform="rotate(90)  translate(0,-62)"/>
+          <ellipse rx="18" ry="56" fill="url(#pg1)" opacity="0.88" transform="rotate(135) translate(0,-62)"/>
+          <ellipse rx="18" ry="56" fill="url(#pg1)" opacity="0.88" transform="rotate(180) translate(0,-62)"/>
+          <ellipse rx="18" ry="56" fill="url(#pg1)" opacity="0.88" transform="rotate(225) translate(0,-62)"/>
+          <ellipse rx="18" ry="56" fill="url(#pg1)" opacity="0.88" transform="rotate(270) translate(0,-62)"/>
+          <ellipse rx="18" ry="56" fill="url(#pg1)" opacity="0.88" transform="rotate(315) translate(0,-62)"/>
+        </g>
+      </svg>
+      <svg class="petal-svg petal-svg-reverse" viewBox="0 0 260 260" style="position:absolute;inset:0;">
+        <defs>
+          <radialGradient id="pg3" cx="50%" cy="25%" r="70%">
+            <stop offset="0%" stop-color="#ffe8c0"/>
+            <stop offset="100%" stop-color="#C89B5F" stop-opacity="0.65"/>
+          </radialGradient>
+        </defs>
+        <g transform="translate(130,130)">
+          <ellipse rx="13" ry="42" fill="url(#pg3)" opacity="0.9" transform="rotate(22.5)  translate(0,-48)"/>
+          <ellipse rx="13" ry="42" fill="url(#pg3)" opacity="0.9" transform="rotate(67.5)  translate(0,-48)"/>
+          <ellipse rx="13" ry="42" fill="url(#pg3)" opacity="0.9" transform="rotate(112.5) translate(0,-48)"/>
+          <ellipse rx="13" ry="42" fill="url(#pg3)" opacity="0.9" transform="rotate(157.5) translate(0,-48)"/>
+          <ellipse rx="13" ry="42" fill="url(#pg3)" opacity="0.9" transform="rotate(202.5) translate(0,-48)"/>
+          <ellipse rx="13" ry="42" fill="url(#pg3)" opacity="0.9" transform="rotate(247.5) translate(0,-48)"/>
+          <ellipse rx="13" ry="42" fill="url(#pg3)" opacity="0.9" transform="rotate(292.5) translate(0,-48)"/>
+          <ellipse rx="13" ry="42" fill="url(#pg3)" opacity="0.9" transform="rotate(337.5) translate(0,-48)"/>
+        </g>
+      </svg>
+      <div class="bloom-center"></div>
+    </div>
+
+    <div class="intro-title"><em>Happy</em> International<br>Women's Day</div>
+    <div class="intro-sub">March 8 &nbsp;·&nbsp; 2026</div>
+    <div class="intro-tap">✦ &nbsp; Tap anywhere to open your card &nbsp; ✦</div>
+  </div>
+
+  <!-- ══════════ MAIN CARD ══════════ -->
+  <div id="main">
+    <div class="petal-rain" id="petalRain"></div>
+
+    <div class="card">
+      <div class="shimmer-bar"></div>
+
+      <!-- Corner florals (top-left template, rotated via CSS for others) -->
+      <svg class="corner corner-tl" viewBox="0 0 120 120" fill="none">
+        <path d="M10 10 Q30 5 20 25 Q10 40 30 35 Q15 50 35 50 Q20 65 40 60" stroke="#C89B5F" stroke-width="1" fill="none" opacity="0.6"/>
+        <circle cx="18" cy="18" r="5"   fill="#F2B8C0" opacity="0.7"/>
+        <circle cx="18" cy="18" r="2.5" fill="#C4556A" opacity="0.6"/>
+        <circle cx="30" cy="12" r="3.5" fill="#F2B8C0" opacity="0.6"/>
+        <circle cx="12" cy="30" r="4"   fill="#F2B8C0" opacity="0.65"/>
+        <circle cx="12" cy="30" r="2"   fill="#C4556A" opacity="0.5"/>
+        <path d="M5 5 Q20 20 35 15 Q25 30 40 30" stroke="#7A8C6E" stroke-width="0.8" fill="none" opacity="0.5"/>
+        <ellipse cx="40" cy="20" rx="5" ry="3" fill="#7A8C6E" opacity="0.4" transform="rotate(-30 40 20)"/>
+        <ellipse cx="25" cy="38" rx="4" ry="2.5" fill="#7A8C6E" opacity="0.35" transform="rotate(20 25 38)"/>
+      </svg>
+      <svg class="corner corner-tr" viewBox="0 0 120 120" fill="none">
+        <path d="M10 10 Q30 5 20 25 Q10 40 30 35 Q15 50 35 50 Q20 65 40 60" stroke="#C89B5F" stroke-width="1" fill="none" opacity="0.6"/>
+        <circle cx="18" cy="18" r="5"   fill="#F2B8C0" opacity="0.7"/>
+        <circle cx="18" cy="18" r="2.5" fill="#C4556A" opacity="0.6"/>
+        <circle cx="30" cy="12" r="3.5" fill="#F2B8C0" opacity="0.6"/>
+        <circle cx="12" cy="30" r="4"   fill="#F2B8C0" opacity="0.65"/>
+        <circle cx="12" cy="30" r="2"   fill="#C4556A" opacity="0.5"/>
+        <path d="M5 5 Q20 20 35 15 Q25 30 40 30" stroke="#7A8C6E" stroke-width="0.8" fill="none" opacity="0.5"/>
+        <ellipse cx="40" cy="20" rx="5" ry="3" fill="#7A8C6E" opacity="0.4" transform="rotate(-30 40 20)"/>
+        <ellipse cx="25" cy="38" rx="4" ry="2.5" fill="#7A8C6E" opacity="0.35" transform="rotate(20 25 38)"/>
+      </svg>
+      <svg class="corner corner-bl" viewBox="0 0 120 120" fill="none">
+        <path d="M10 10 Q30 5 20 25 Q10 40 30 35 Q15 50 35 50 Q20 65 40 60" stroke="#C89B5F" stroke-width="1" fill="none" opacity="0.6"/>
+        <circle cx="18" cy="18" r="5"   fill="#F2B8C0" opacity="0.7"/>
+        <circle cx="18" cy="18" r="2.5" fill="#C4556A" opacity="0.6"/>
+        <circle cx="30" cy="12" r="3.5" fill="#F2B8C0" opacity="0.6"/>
+        <circle cx="12" cy="30" r="4"   fill="#F2B8C0" opacity="0.65"/>
+        <circle cx="12" cy="30" r="2"   fill="#C4556A" opacity="0.5"/>
+        <path d="M5 5 Q20 20 35 15 Q25 30 40 30" stroke="#7A8C6E" stroke-width="0.8" fill="none" opacity="0.5"/>
+        <ellipse cx="40" cy="20" rx="5" ry="3" fill="#7A8C6E" opacity="0.4" transform="rotate(-30 40 20)"/>
+      </svg>
+      <svg class="corner corner-br" viewBox="0 0 120 120" fill="none">
+        <path d="M10 10 Q30 5 20 25 Q10 40 30 35 Q15 50 35 50 Q20 65 40 60" stroke="#C89B5F" stroke-width="1" fill="none" opacity="0.6"/>
+        <circle cx="18" cy="18" r="5"   fill="#F2B8C0" opacity="0.7"/>
+        <circle cx="18" cy="18" r="2.5" fill="#C4556A" opacity="0.6"/>
+        <circle cx="30" cy="12" r="3.5" fill="#F2B8C0" opacity="0.6"/>
+        <circle cx="12" cy="30" r="4"   fill="#F2B8C0" opacity="0.65"/>
+        <circle cx="12" cy="30" r="2"   fill="#C4556A" opacity="0.5"/>
+        <path d="M5 5 Q20 20 35 15 Q25 30 40 30" stroke="#7A8C6E" stroke-width="0.8" fill="none" opacity="0.5"/>
+        <ellipse cx="40" cy="20" rx="5" ry="3" fill="#7A8C6E" opacity="0.4" transform="rotate(-30 40 20)"/>
+      </svg>
+
+      <div class="tag">A celebration for you</div>
+      <div class="date-line"><span class="date-text">March 8 &nbsp;·&nbsp; 2026</span></div>
+      <h1 class="headline">Happy<br><em>International</em><br>Women's Day</h1>
+      <p class="sub-headline">Хайрт ээждээ</p>
+
+      <div class="divider">
+        <div class="divider-line"></div>
+        <span class="divider-icon">🌸</span>
+        <div class="divider-line"></div>
+      </div>
+
+      <p class="message">
+        Олон улсын эмэгтэйчүүдийн баярын мэндийг хүргэе. Ээж минь та миний амьдралын хамгийн эрхэм хүн, хамгийн сайн багш, хамгийн халуун дулаан <strong>түшиг</strong> минь юм. Намайг үргэлж хайрлаж, дэмжиж, зөв замд хөтөлж ирсэнд тань баярлалаа. Таны минь хайр халамж, ухаан, тэвчээр надад үргэлж урам зориг өгдөг. Танд аз жаргал, эрүүл энх, урт удаан нас, инээд баясал дүүрэн өдрүүдийг хүсэн ерөөе.
+      </p>
+
+      <div class="signature-block">
+        <div class="signature-label">Тандаа маш их хайртай шүү</div>
+        <div class="signature">Баярын мэнд хүргэе!🌹</div>
+      </div>
+
+      <div class="footer-flowers">🌷 🌸 🌺</div>
+    </div>
+  </div>
+
+  <!-- Music toggle button -->
+  <button id="musicBtn" title="Toggle music">🎵</button>
+
+  <!-- ── Audio element: place your MP3 in audio/ folder ── -->
+  <audio id="bgAudio" loop preload="auto">
+    <source src="audio/merry-christmas-mr-lawrence.mp3" type="audio/mpeg">
+    <source src="audio/merry-christmas-mr-lawrence.ogg" type="audio/ogg">
+  </audio>
+
+  <!-- Scripts (order matters) -->
+  <script src="js/intro.js"></script>
+  <script src="js/petals.js"></script>
+  <script src="js/music.js"></script>
+
+</body>
+</html>

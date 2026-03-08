@@ -1,0 +1,442 @@
+/* ════════════════════════════════════════════════════════════
+   Women's Day Card — Stylesheet
+   ════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --rose:  #C4556A;
+  --blush: #F2B8C0;
+  --gold:  #C89B5F;
+  --cream: #FDF6EE;
+  --deep:  #3B1C2A;
+  --sage:  #7A8C6E;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Cormorant Garamond', serif;
+  background: var(--deep);
+}
+
+/* ─── INTRO SCREEN ────────────────────────────────────────── */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 60%, #5a1e35 0%, #2a0d1e 55%, #120509 100%);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+#particleCanvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Ambient glow orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+  animation: orbFloat ease-in-out infinite;
+}
+
+@keyframes orbFloat {
+  0%,  100% { transform: translateY(0)    scale(1);   }
+  50%        { transform: translateY(-40px) scale(1.1); }
+}
+
+/* ─── BLOOM FLOWER ────────────────────────────────────────── */
+.bloom {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin-bottom: 40px;
+  animation: bloomPop 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+@keyframes bloomPop {
+  0%   { transform: scale(0) rotate(-30deg); opacity: 0; }
+  70%  { transform: scale(1.08) rotate(4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg);   opacity: 1; }
+}
+
+.petal-svg {
+  position: absolute;
+  inset: 0;
+  animation: petalSpin 18s linear infinite;
+}
+
+.petal-svg-reverse {
+  animation: petalSpin 22s linear infinite reverse;
+}
+
+@keyframes petalSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.bloom-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #ffe8b0, #C89B5F 60%, #8a5e2a);
+  box-shadow: 0 0 30px rgba(200,155,95,0.7), 0 0 60px rgba(200,155,95,0.3);
+  animation: centerPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes centerPulse {
+  0%, 100% { box-shadow: 0 0 30px rgba(200,155,95,0.7),  0 0 60px  rgba(200,155,95,0.3); }
+  50%       { box-shadow: 0 0 50px rgba(200,155,95,0.95), 0 0 100px rgba(200,155,95,0.5); }
+}
+
+/* ─── INTRO TEXT ──────────────────────────────────────────── */
+.intro-title {
+  font-size: clamp(1.6rem, 6vw, 2.8rem);
+  font-weight: 300;
+  color: #fff;
+  letter-spacing: 0.06em;
+  text-align: center;
+  line-height: 1.3;
+  opacity: 0;
+  animation: fadeSlideUp 1s ease 1.4s both;
+}
+
+.intro-title em {
+  font-style: italic;
+  color: var(--blush);
+}
+
+.intro-sub {
+  margin-top: 14px;
+  font-family: 'Jost', sans-serif;
+  font-weight: 200;
+  font-size: 0.72rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(242, 184, 192, 0.7);
+  opacity: 0;
+  animation: fadeSlideUp 1s ease 1.9s both;
+}
+
+.intro-tap {
+  margin-top: 44px;
+  font-family: 'Jost', sans-serif;
+  font-weight: 200;
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  opacity: 0;
+  animation: fadeSlideUp 1s ease 2.5s both, tapPulse 2s ease-in-out 3s infinite;
+}
+
+@keyframes tapPulse {
+  0%, 100% { opacity: 0.4;  }
+  50%       { opacity: 0.85; }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ─── INTRO EXIT ANIMATION ────────────────────────────────── */
+#intro.exit {
+  animation: introExit 1.4s cubic-bezier(0.7, 0, 1, 1) forwards;
+}
+
+@keyframes introExit {
+  0%   { opacity: 1; transform: scale(1);    filter: blur(0);    }
+  40%  { opacity: 1; transform: scale(1.06); filter: blur(0);    }
+  100% { opacity: 0; transform: scale(1.25); filter: blur(18px); pointer-events: none; }
+}
+
+/* Click ripple */
+.ripple-burst {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(242, 184, 192, 0.55);
+  animation: rippleBurst 0.9s ease-out forwards;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes rippleBurst {
+  from { width: 0;     height: 0;     opacity: 0.8; }
+  to   { width: 700px; height: 700px; opacity: 0;   }
+}
+
+/* ─── MAIN CARD WRAPPER ───────────────────────────────────── */
+#main {
+  position: fixed;
+  inset: 0;
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease 0.7s;
+}
+
+#main.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ─── CARD ────────────────────────────────────────────────── */
+.card {
+  position: relative;
+  width: min(560px, 95vw);
+  background: var(--cream);
+  border: 1px solid rgba(196, 85, 106, 0.2);
+  padding: 60px 50px 55px;
+  text-align: center;
+  overflow: hidden;
+  margin: 20px auto;
+  z-index: 1;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 60px rgba(196, 85, 106, 0.04);
+  pointer-events: none;
+}
+
+/* Corner botanicals */
+.corner { position: absolute; width: 120px; height: 120px; opacity: 0.75; }
+.corner-tl { top: -4px;    left: -4px;  transform: rotate(0deg);   }
+.corner-tr { top: -4px;    right: -4px; transform: rotate(90deg);  }
+.corner-bl { bottom: -4px; left: -4px;  transform: rotate(270deg); }
+.corner-br { bottom: -4px; right: -4px; transform: rotate(180deg); }
+
+/* Shimmer bar */
+.shimmer-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--rose), var(--gold), transparent);
+  animation: shimmerMove 3s ease-in-out infinite;
+}
+
+@keyframes shimmerMove {
+  0%,  100% { opacity: 0.6; }
+  50%        { opacity: 1;   }
+}
+
+/* ─── CARD CONTENT ────────────────────────────────────────── */
+.tag {
+  font-family: 'Jost', sans-serif;
+  font-weight: 200;
+  font-size: 0.68rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 18px;
+  animation: slideUp 0.9s 0.2s ease both;
+  opacity: 0;
+}
+
+.date-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  animation: slideUp 0.9s 0.38s ease both;
+  opacity: 0;
+}
+
+.date-line::before,
+.date-line::after {
+  content: '';
+  height: 1px;
+  width: 45px;
+  background: linear-gradient(to right, transparent, var(--gold));
+}
+
+.date-line::after {
+  background: linear-gradient(to left, transparent, var(--gold));
+}
+
+.date-text {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+
+.headline {
+  font-size: clamp(2.1rem, 8vw, 3rem);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--deep);
+  letter-spacing: 0.01em;
+  margin-bottom: 6px;
+  animation: slideUp 0.9s 0.55s ease both;
+  opacity: 0;
+}
+
+.headline em {
+  font-style: italic;
+  color: var(--rose);
+  font-weight: 300;
+}
+
+.sub-headline {
+  font-size: 1.08rem;
+  font-style: italic;
+  color: var(--sage);
+  font-weight: 300;
+  margin-bottom: 32px;
+  animation: slideUp 0.9s 0.7s ease both;
+  opacity: 0;
+  letter-spacing: 0.03em;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 30px;
+  animation: slideUp 0.9s 0.85s ease both;
+  opacity: 0;
+}
+
+.divider-line {
+  height: 1px;
+  width: 60px;
+  background: linear-gradient(to right, transparent, var(--blush));
+}
+
+.divider-line:last-child {
+  background: linear-gradient(to left, transparent, var(--blush));
+}
+
+.divider-icon { font-size: 1rem; }
+
+.message {
+  font-size: 1.1rem;
+  line-height: 1.85;
+  color: #5A3A45;
+  font-weight: 300;
+  max-width: 400px;
+  margin: 0 auto 34px;
+  animation: slideUp 0.9s 1.0s ease both;
+  opacity: 0;
+}
+
+.message strong {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--rose);
+}
+
+.signature-block {
+  animation: slideUp 0.9s 1.18s ease both;
+  opacity: 0;
+}
+
+.signature-label {
+  font-family: 'Jost', sans-serif;
+  font-weight: 200;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.signature {
+  font-size: 2.4rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--deep);
+  letter-spacing: 0.02em;
+}
+
+.footer-flowers {
+  margin-top: 28px;
+  font-size: 1.4rem;
+  letter-spacing: 0.4em;
+  animation: slideUp 0.9s 1.35s ease both;
+  opacity: 0;
+}
+
+/* ─── FALLING PETALS ──────────────────────────────────────── */
+.petal-rain {
+  position: fixed;
+  pointer-events: none;
+  top: 0; left: 0; right: 0; bottom: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.falling-petal {
+  position: absolute;
+  opacity: 0;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0%   { transform: translateY(-30px)  rotate(0deg)   translateX(0);    opacity: 0.75; }
+  50%  { transform: translateY(50vh)   rotate(200deg) translateX(25px);  opacity: 0.5;  }
+  100% { transform: translateY(110vh)  rotate(380deg) translateX(-15px); opacity: 0;    }
+}
+
+/* ─── MUSIC BUTTON ────────────────────────────────────────── */
+#musicBtn {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 200;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--deep);
+  border: 1px solid rgba(200, 155, 95, 0.4);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 20px rgba(59, 28, 42, 0.3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.2s, box-shadow 0.2s;
+}
+
+#musicBtn.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+#musicBtn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 28px rgba(59, 28, 42, 0.5);
+}
+
+/* ─── SHARED KEYFRAMES ────────────────────────────────────── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
